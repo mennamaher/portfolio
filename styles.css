@@ -1,0 +1,59 @@
+/* Custom utilities & animations (no JS) */
+:root {
+  --shadow-soft: 0 20px 60px -20px rgba(17, 42, 70, 0.18);
+  --shadow-card: 0 10px 30px -12px rgba(17, 42, 70, 0.15);
+}
+.shadow-soft { box-shadow: var(--shadow-soft); }
+.shadow-card { box-shadow: var(--shadow-card); }
+
+.gradient-warm { background: linear-gradient(135deg, #FDF2F0 0%, #FCE6E2 100%); }
+.gradient-cool { background: linear-gradient(135deg, #E8F1F8 0%, #ACC8E5 100%); }
+.gradient-pink { background: linear-gradient(135deg, #F4ACB7 0%, #F8C8CF 100%); }
+.gradient-blue { background: linear-gradient(135deg, #669BBC 0%, #112A46 100%); }
+
+/* Floating tech badge */
+.floating {
+  position: absolute;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-14px) rotate(4deg); }
+}
+@keyframes wave {
+  0%, 100% { transform: rotate(0); }
+  20%, 60% { transform: rotate(18deg); }
+  40%, 80% { transform: rotate(-8deg); }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: .6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-wave { animation: wave 2.5s ease-in-out infinite; transform-origin: 70% 70%; display: inline-block; }
+.animate-pulse-soft { animation: pulse-soft 4s ease-in-out infinite; }
+.animate-fade-up { animation: fade-up .8s ease-out both; }
+
+.card-hover { transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease; }
+.card-hover:hover { transform: translateY(-8px); box-shadow: 0 30px 60px -20px rgba(17,42,70,.25); }
+
+body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+.font-display { font-family: 'Fraunces', serif; letter-spacing: -0.02em; }
+
+/* Smooth scroll for anchor nav */
+html { scroll-behavior: smooth; }
+
+/* Gradient text helper for the brand-blue title */
+.gradient-blue.bg-clip-text { -webkit-background-clip: text; background-clip: text; }
